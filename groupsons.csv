@@ -1,0 +1,117 @@
+m_,s1_,label_act,group
+1,1,Sleeping,1
+2,2,"Washing, dressing, using the bathroom, or self-grooming ",2
+3,3,Medication or other health-related care,2
+4,4,Eating,2
+5,5,"Making food and drinks, cooking or washing up",6
+6,6,"Making food and drinks, cooking",6
+7,7,Snacking,2
+8,8,Drinking,2
+9,9,Working,3
+10,10,"Working from home, café or other workspace",4
+11,11,Working from home,4
+12,12,Working from a café or other workspace,3
+13,13,"Providing childcare, cleaning or doing odd jobs for pay ",12
+14,14,Leasing or renting things you own (excluding business),12
+15,15,"Using your private vehicle to earn money, including delivery services",12
+16,16,"Showing your own house, flat or building to potential buyers",12
+17,17,"Selling your things, apart from your home",12
+18,18,Travelling,5
+19,19,"Cleaning, hoovering, tidying house, sorting the bins",6
+20,20,Using a dishwasher or washing up,6
+21,21,"Ironing, washing, other laundry tasks or mending clothes",6
+22,22,"Repairing, maintaining or making household goods, or vehicles",6
+23,23,Caring for or playing with pets (including walking the dog),6
+24,24,Caring for or playing with pets ,6
+25,25,Walking the dog,6
+26,26,"Packing or unpacking, preparing for journey",6
+27,27,"Arranging, sorting or unpacking household items (e.g. unpacking shopping, organising and clearing out storage or rooms)",6
+28,28,"Lighting fire or cleaning fireplace, log burner or wood burning stove",6
+29,29,DIY or gardening,6
+30,30,"Volunteering as part of a group, organisation, charity or sports club",6
+31,31,"Feeding, washing, dressing or preparing meals for children ",7
+32,32,"Supporting, comforting or cuddling children",7
+33,33,"Reading, playing with, or helping children with homework",7
+34,34,Reading to children,7
+35,35,Playing with children ,7
+36,36,Helping children with homework (including home-schooling),7
+37,37,"Reading with children, helping with homework, doing other educational activities with children",7
+38,38,Homeschooling children,7
+39,39,Attending or watching a child's event or activity,7
+40,40,"Teaching children life skills (including potty training, dressing, or tying shoelaces) ",7
+41,41,"Teaching children to develop, including writing, counting, role-play, cooking and baking ",7
+42,42,Time with child in your care (secondary activity),7
+43,43,Other childcare not elsewhere listed,7
+44,44,Time with an adult in your care (secondary activity),7
+45,45,"Helping, caring or looking after adults",7
+46,46,"Buying something, shopping",6
+47,47,Browsing things to buy later,6
+48,48,Window shopping,6
+49,49,"Browsing things to buy later, window shopping",6
+50,50,Queueing or waiting,6
+51,51,"Banking, household errands, appointments including GP and dentist",6
+52,52,"Financial tasks (e.g. banking), sorting out bills, household errands, appointments (including doctors, dentist or similar)",6
+53,53,"Completing a document (e.g., job or university application, passport or benefit form or similar)",6
+54,54,"Household administration tasks (e.g. banking, sorting out bills)",6
+55,55,"Attending appointments or errands (e.g. doctor, vet, bank, hospital, haircut, beautician, garage, etc)",6
+56,56,"Watching TV, Blu-ray or DVDs",8
+57,57,"Streaming TV or videos on the internet for entertainment (e.g. Netflix, Now TV or YouTube)",8
+58,58,"Watching TV and DVDs (including streaming, e.g., Sky, Netflix, Amazon prime, Disney+, YouTube etc)",8
+59,59,On a work break (e.g. lunch),9
+60,60,"Listening to music, podcasts, audiobooks, talk shows, radio or news ",9
+61,61,Browsing internet,11
+62,62,Checking email,11
+63,63,Checking or using social media,11
+64,64,"Reading books, magazines or newspapers",9
+65,65,"Socialising, spending time with friends, family, neighbours and colleagues",9
+66,66,"Telephoning (or video calling), emailing, texting or writing letters",11
+67,67,Playing games or computer gaming,9
+68,68,"Visits to cinema, theatre, concerts, sporting events, museums, galleries, library etc",9
+69,69,Hobbies and other leisure activities,9
+70,70,Resting (doing nothing) or in bed not asleep,1
+71,71,"Just talking with spouse, children or parents, family, friends or neighbours",11
+72,72,Attending religious event or meeting,11
+73,73,Attending a political meeting,11
+74,74,Attending a meeting or an event ,11
+75,75,Checking phone or tablet,11
+76,76,Having a conversation,11
+77,77,Taking other form of leisure time,9
+78,78,"Gym, fitness or exercise classes",10
+79,79,Running or jogging  ,10
+80,80,Playing team sports,10
+81,81,Playing other sports and exercising,10
+82,82,Going for a walk as exercise,10
+83,83,Cycling,10
+84,84,"Meditating, having a massage, spa or well-being treatments",10
+85,85,Other health or well-being activity,10
+86,86,"Attending formal education, lectures, classes, university (not for leisure)",11
+87,87,Attending formal education or taking a course,11
+88,88,Taking a course for fun,11
+89,89,"Studying, revising or doing homework ",11
+90,90,Learning or teaching yourself a skill not involving taught classes  ,11
+91,91,Writing online public blogs or reviews,11
+92,92,Writing open source software for public,11
+93,93,Creating or coding a website,11
+94,94,Writing online or creating content for public,11
+95,95,Assisting others online e.g. on a forum,11
+96,96,Supporting a cause on social media or petition website,11
+97,97,Using a device for directions,11
+98,98,Finding guidance on internet e.g. on YouTube or websites,11
+99,99,Using a computer for other purposes (not elsewhere listed),11
+100,100,On computer (no main purpose),11
+101,101,"Using a computer or laptop, going online",11
+102,102,"Other computer or laptop use (e.g. creating or coding a website, writing online or creating content for public, assisting others online)",11
+103,103,Praying,11
+104,104,Smoking or vaping,11
+105,105,Completing the time-use diary,11
+106,106,"Travelling to or from paid work (e.g. commuting, to attend a conference, to visit clients)",5
+107,107,"Travelling to or from unpaid work (e.g. caring for others, volunteering)",5
+108,108,"Travelling to or from a shop (e.g. supermarket, garden centres, takeaways)",5
+109,109,"Travelling to or from socialising with others outside a private home (e.g. restaurant, pub, park)",5
+110,110,Travelling to escort children to or from childcare or school,5
+111,111,"Travelling to or from another place (e.g. holiday, visiting family or friends, escorting others, medical centre, dentist, gym, appointments or errands)",5
+112,112,DIY,6
+113,113,Gardening,6
+114,114,Having a conversation (include telephone and video calling),11
+115,115,"Writing, texting or emailing",11
+199,199,Other activities not listed (if private time then please write 'personal') ,11
