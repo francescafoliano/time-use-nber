@@ -1,34 +1,29 @@
 ********************************************************************************
 * Project : The Changing Nature of Work: What can we learn from Time Use Diaries?
-* Date    : 5 November 2026
-* Author  : F. Foliano (code prepared with Claude)
-* Purpose : Figures 5a/5b: instantaneous enjoyment by activity, men and women,
-*           all employees (5a) and graduates (5b), Nov 2022 - Mar 2025,
-*           estimated as in equation (3): episode-level enjoyment on activity
-*           dummies (base: sleeping and personal care), episode length and
-*           individual fixed effects. Replaces the figure part of
-*           reg_enj_episode_all_w.do (enj_2224_W.png, enj_2224gr_w.png), which
-*           (i) did not control for episode length and (ii) included diaries
-*           with less than 4 hours of paid work.
-*           Also reports the test of working from home = working away from home.
-*   -> figures/fig5a_enjoyment_all.png/.pdf, fig5b_enjoyment_grad.png/.pdf;
-*      tables/fig5_enjoyment.xls
+*           (F. Foliano, R. Riley, L. Brown; NBER/CRIW conference volume)
+* Date    : 7 December 2026
+* Author  : F. Foliano
+* Purpose : Figure 5 (all employees) and Figure F3 (graduates). Instantaneous
+*           enjoyment by activity relative to sleeping and personal care,
+*           men and women, November 2022 - March 2025 (equation 3); also the
+*           test of working from home = working away from home (log).
+* Input   : data/OTUS_W*_secenjlong_final.dta, data/OTUS_mainlong_final.dta,
+*           data/groupsons.dta
+* Output  : figures/fig5.png/.pdf, figures/figF3.png/.pdf;
+*           tables/fig5_figF3.xls (estimates)
 * Assumptions:
-*   - Episodes rebuilt as in data_final_enj_sec.do: consecutive 5-minute slots
-*     with the same main activity code (m_) within a diary; episode enjoyment
-*     = mean of the slot values; episode length = 5 x number of slots (hours).
-*   - Activity groups from groupsons.csv (1 sleep, 2 personal care, 3 work
-*     away from home, 4 work from home, 5 travel, 6 unpaid work, 7 unpaid
-*     care, 8 TV, 9 leisure, 10 wellbeing/fitness); other groups dropped;
-*     sleep and personal care pooled as the baseline.
+*   - Episode = consecutive 5-minute slots with the same main activity code
+*     within a diary; enjoyment = mean over its slots; length in hours.
+*   - Activity groups from groupsons.dta; sleep and personal care pooled as
+*     the baseline; other groups (internet, other) dropped.
 *   - Sample: weekday diaries of employees with at least 4 hours of paid
-*     work (wfh4h non-missing), waves 5-9.
-*   - xtreg, fe with diary weights (aweights, constant within respondent)
+*     work, all at home or at least 4 hours away, waves 5-9.
+*   - xtreg, fe (individual fixed effects) with diary weights (aweights)
 *     and SEs clustered by respondent; separately for men and women.
 ********************************************************************************
 
 capture log close
-log using "../log/fig5_enjoyment.log", replace text
+log using "../log/fig5_figF3.log", replace text
 clear all
 set more off
 
@@ -39,15 +34,13 @@ glo tables "../tables"
 local cm "42 120 214"
 local cw "27 160 90"
 
-import delimited "$data/groupsons.csv", clear encoding(latin1)
+use "$data/groupsons.dta", clear
 keep m_ group
 tempfile g
 save `g'
-local first 1
-foreach w in 1 2 3 4 5 6 7 8 9 {
-    if `first' use id wave act m_ enj using "$data/OTUS_W`w'_secenjlong_final.dta", clear
-    else       append using "$data/OTUS_W`w'_secenjlong_final.dta", keep(id wave act m_ enj)
-    local first 0
+use id wave act m_ enj using "$data/OTUS_W1_secenjlong_final.dta", clear
+forvalues w = 2/9 {
+    append using "$data/OTUS_W`w'_secenjlong_final.dta", keep(id wave act m_ enj)
 }
 egen newid = group(id wave)
 keep if wave >= 5
@@ -91,14 +84,14 @@ foreach s in all grad {
 postclose `pf'
 use `res', clear
 format b se dwfh sewfh %6.3f
-export excel using "$tables/fig5_enjoyment.xls", firstrow(variables) replace
+export excel using "$tables/fig5_figF3.xls", firstrow(variables) replace
 
 gen double lo = b - 1.96*se
 gen double hi = b + 1.96*se
 gen double y  = 11 - g + cond(female==1, 0.15, -0.15)
 local yl `"8 "Working away from home" 7 "Working from home" 6 "Travelling" 5 "Unpaid work" 4 "Unpaid care" 3 "Watching TV" 2 "Leisure" 1 "Wellbeing/fitness""'
 foreach s in all grad {
-    local fn = cond("`s'"=="all","fig5a_enjoyment_all","fig5b_enjoyment_grad")
+    local fn = cond("`s'"=="all","fig5","figF3")
     twoway (rcap lo hi y if smp=="`s'" & female==1, horizontal lcolor("`cw'") msize(small))  ///
            (scatter y b if smp=="`s'" & female==1, msymbol(O) mcolor("`cw'"))              ///
            (rcap lo hi y if smp=="`s'" & female==0, horizontal lcolor("`cm'") msize(small))  ///
